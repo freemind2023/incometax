@@ -1,65 +1,65 @@
-import Image from "next/image";
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+import HeroBanner from '@/components/home/HeroBanner'
+import QuickLinks from '@/components/home/QuickLinks'
+import WhatsNew from '@/components/home/WhatsNew'
+import StatCards from '@/components/home/StatCards'
+import Link from 'next/link'
+import { ExternalLink } from 'lucide-react'
 
-export default function Home() {
+const IMPORTANT_LINKS = [
+  'Tax Calendar', 'Tax Slabs 2024-25', 'Downloads',
+  'Help Centre', 'Acts & Rules', 'Income Tax Forms',
+  'TDS Rates', 'Deductions Chapter VIA', 'Advance Tax', 'e-Verify ITR',
+]
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Header />
+      <main>
+        <HeroBanner />
+        <QuickLinks />
+
+        <div className="max-w-7xl mx-auto px-4 py-10">
+          <div className="grid md:grid-cols-2 gap-8">
+            <WhatsNew />
+            <section>
+              <h2 className="text-xl font-bold text-[#003580] mb-4">Important Links</h2>
+              <div className="grid grid-cols-2 gap-2">
+                {IMPORTANT_LINKS.map((link) => (
+                  <Link
+                    key={link}
+                    href="/help"
+                    className="flex items-center gap-2 p-3 rounded-lg border border-gray-200 hover:border-[#003580]/30 hover:bg-blue-50/50 text-sm text-gray-700 hover:text-[#003580] transition-all duration-150"
+                  >
+                    <ExternalLink className="w-3 h-3 flex-shrink-0 text-[#F7941D]" />
+                    {link}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <StatCards />
+
+        <section className="bg-[#003580] text-white py-12">
+          <div className="max-w-7xl mx-auto px-4 text-center">
+            <h2 className="text-2xl font-bold mb-2">Start Your Tax Education Journey</h2>
+            <p className="text-blue-200 mb-6">Register for free and explore the complete ITR filing simulation.</p>
+            <div className="flex gap-4 justify-center">
+              <Link href="/register" className="bg-[#F7941D] hover:bg-[#E07B10] text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-150">
+                Register Now
+              </Link>
+              <Link href="/help" className="border border-white text-white hover:bg-white/10 font-semibold px-6 py-3 rounded-lg transition-colors duration-150">
+                Learn More
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
-  );
+      <Footer />
+    </>
+  )
 }
