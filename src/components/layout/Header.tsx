@@ -38,12 +38,12 @@ export default function Header() {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3">
-              <div className="bg-white rounded-full w-10 h-10 flex items-center justify-center">
-                <span className="text-[#003580] font-black text-sm">IT</span>
+              <div className="bg-white rounded-full w-10 h-10 flex items-center justify-center overflow-hidden p-0.5 flex-shrink-0">
+                <img src="/logo.png" alt="Practical Eduskills" className="w-full h-full object-contain" />
               </div>
               <div>
                 <div className="font-bold text-sm leading-tight">Income Tax Department</div>
-                <div className="text-[10px] text-blue-200 leading-tight">Government of India</div>
+                <div className="text-[10px] text-blue-200 leading-tight">Educational Simulation — Practical Eduskills</div>
               </div>
             </Link>
 

@@ -95,10 +95,11 @@ export default function RegisterForm() {
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
           {/* Header */}
           <div className="bg-[#003580] px-6 py-5 text-center">
-            <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2">
-              <span className="text-[#003580] font-black text-lg">IT</span>
+            <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-2 overflow-hidden p-1">
+              <img src="/logo.png" alt="Practical Eduskills" className="w-full h-full object-contain" />
             </div>
             <h1 className="text-white font-bold">Register — Educational Simulation</h1>
+            <p className="text-[#F7941D] text-xs mt-0.5 font-semibold">Practical Eduskills</p>
           </div>
 
           {/* Progress */}
